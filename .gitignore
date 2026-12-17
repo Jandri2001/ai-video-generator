@@ -1,0 +1,19 @@
+# Keys and tokens
+.env
+tokens.json
+
+# Generated videos, queues and statistics
+salida/
+cola/
+cola-curiosidades/
+estadisticas/
+aprendizajes.md
+*.mp4
+*.mov
+cloudflared*.exe
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
