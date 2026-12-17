@@ -21,9 +21,9 @@ I used it to make and publish 15 short videos in Spanish about cars. I built it 
 
 ### AI can make facts up
 
-The program compares each source with the pages Claude really opened during the search, and marks the ones that don't match. It also warns me when a sentence says something was a law or a record in a given year and no source mentions that year. I still read every script before making the video.
+The program compares each source with the pages that Claude's web search returned, and marks the ones that don't match. It also warns me when a sentence says something was a law or a record in a given year and no source mentions that year. I still read every script before making the video.
 
-The first version had a gap: it accepted a website's home page as a source if Claude had opened any page of that site. Now the address has to be the exact page, and a test checks it.
+The first version had a gap: it accepted a website's home page as a source if the search had returned any page of that site. Now the address has to be the exact page, and a test checks it.
 
 ### Every video costs money
 
