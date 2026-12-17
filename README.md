@@ -17,7 +17,7 @@ I used it to make and publish 15 short videos in Spanish about cars. The idea an
 5. **Editing:** ffmpeg adds the camera movement, the subtitles and the large figures.
 6. **Publishing:** the uploader takes the next video in the queue, publishes it and moves it to a "done" folder.
 
-## Problems I had to solve
+## Problems the project had to solve
 
 ### AI can make facts up
 
