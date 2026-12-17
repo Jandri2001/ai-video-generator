@@ -23,6 +23,8 @@ I used it to make and publish 15 short videos in Spanish about cars. I built it 
 
 The program compares each source with the pages Claude really opened during the search, and marks the ones that don't match. It also warns me when a sentence says something was a law or a record in a given year and no source mentions that year. I still read every script before making the video.
 
+The first version had a gap: it accepted a website's home page as a source if Claude had opened any page of that site. Now the address has to be the exact page, and a test checks it.
+
 ### Every video costs money
 
 Before each paid step, the program estimates the cost and stops if it would go over the limit. The default is €0.30 per video and €3 per batch. The estimate for a normal video is about €0.08.
@@ -58,6 +60,5 @@ To make real videos, copy `.env.example` to `.env` and add your own keys. The st
 
 ## What I would improve
 
-- **Stricter source check:** if Claude gives only a website's home page as the source, the program accepts it when any page of that site was opened. It should require the exact page.
 - **More tests:** they cover the cost limits, the fact checks, the photo licences and the publishing queue, but not the video editing.
 - **Smaller files:** `guion.py` has more than 1,000 lines and should be split.

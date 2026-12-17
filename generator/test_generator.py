@@ -42,6 +42,14 @@ class ComprobacionDeDatos(unittest.TestCase):
                                "fuente_url": "https://otra.com/x"}]}
         self.assertTrue(guion.revisar_afirmaciones(g, self.ESCENAS, {"example.com/norma"}))
 
+    def test_la_fuente_tiene_que_ser_la_pagina_exacta(self):
+        consultadas = {guion._norm_url("https://www.example.com/norma?id=3")}
+        self.assertTrue(guion._verificada(
+            "http://example.com/norma/?id=3&utm_source=x#cita", consultadas))
+        for otra in ("https://example.com", "https://example.com/norma",
+                     "https://example.com/norma?id=35", "https://example.com/norma/otra", ""):
+            self.assertFalse(guion._verificada(otra, consultadas), otra)
+
 
 class CifrasEnPantalla(unittest.TestCase):
     def test_encuentra_la_cifra_aunque_este_partida(self):

@@ -442,8 +442,13 @@ def _coste_real(uso):
 # --- Llamada a Claude --------------------------------------------------------------
 
 def _norm_url(url):
-    url = (url or "").strip().split("#", 1)[0].rstrip("/").lower()
-    return re.sub(r"^https?://(www\.)?", "", url)
+    """Dirección sin protocolo, «www.», ancla, barra final ni parámetros de seguimiento."""
+    url = (url or "").strip().split("#", 1)[0].lower()
+    base, _, consulta = url.partition("?")
+    consulta = "&".join(p for p in consulta.split("&")
+                        if p and not re.match(r"(utm_\w+|gclid|fbclid)(=|$)", p))
+    base = re.sub(r"^https?://(www\.)?", "", base).rstrip("/")
+    return f"{base}?{consulta}" if consulta else base
 
 
 class RespuestaCortada(ErrorProyecto):
@@ -571,8 +576,9 @@ def _extraer_json(texto):
 
 
 def _verificada(url, urls):
+    """True solo si Claude consultó esa misma página, no otra del mismo sitio."""
     n = _norm_url(url)
-    return bool(n) and any(n == u or n.startswith(u) or u.startswith(n) for u in urls)
+    return bool(n) and n in urls
 
 
 # --- Propuestas ---------------------------------------------------------------------
