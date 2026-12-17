@@ -6,7 +6,7 @@
 
 A Python project that turns a topic into a vertical video of about 55 seconds, with a script, voice-over, illustrations and subtitles. A second tool publishes the finished videos as Instagram Reels through Meta's official API.
 
-I used it to make and publish 15 short videos in Spanish about cars. I built it with the help of an AI coding assistant. The code comments and the detailed guides are in Spanish.
+I used it to make and publish 15 short videos in Spanish about cars. The idea and the visual design are mine. An AI coding assistant wrote the code. The code comments and the detailed guides are in Spanish.
 
 ## How it works
 
